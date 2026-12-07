@@ -41,43 +41,46 @@ const Projects = () => {
   return (
     <section id="projects" className="projects">
       <div className="projects-container">
-
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 32 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: .7 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           className="projects-title"
         >
-          <p>Mes réalisations</p>
+          <div className="section-eyebrow">
+            <span className="section-index">03</span>
+            <p>Mes réalisations</p>
+          </div>
           <h2>Projets réalisés</h2>
-          <div className="line"></div>
+          <div className="line" />
         </motion.div>
 
         <div className="projects-grid">
-
           {projects.map((project, index) => (
-            <motion.div
+            <motion.article
               key={index}
               className="project-card"
-              initial={{ opacity: 0, y: 60 }}
+              initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{
-                duration: .5,
-                delay: index * .15,
+                duration: 0.55,
+                delay: index * 0.1,
+                ease: [0.22, 1, 0.36, 1],
               }}
-              whileHover={{ y: -10 }}
+              whileHover={{ y: -6 }}
             >
-
-              <img
-                src={project.image}
-                alt={project.title}
-                className="project-image"
-              />
+              <div className="project-stage">
+                <span className="project-number">0{index + 1}</span>
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  className="project-image"
+                />
+              </div>
 
               <div className="project-content">
-
                 <h3>{project.title}</h3>
 
                 <p>{project.description}</p>
@@ -89,7 +92,6 @@ const Projects = () => {
                 </div>
 
                 <div className="project-buttons">
-
                   {project.report && (
                     <a
                       href={project.report}
@@ -126,14 +128,10 @@ const Projects = () => {
                     </a>
                   )}
                 </div>
-
               </div>
-
-            </motion.div>
+            </motion.article>
           ))}
-
         </div>
-
       </div>
     </section>
   );

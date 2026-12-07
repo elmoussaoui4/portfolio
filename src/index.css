@@ -1,6 +1,8 @@
 /* Reset */
 
-* {
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -15,11 +17,18 @@ html {
 /* Body */
 
 body {
-  background: #020617;
-  color: #fff;
-  font-family: Inter, Arial, sans-serif;
+  background: #f4f1ea;
+  color: #121316;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   overflow-x: hidden;
   line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: #d94e28;
+  color: #fcfbf8;
 }
 
 /* Root */
@@ -64,6 +73,6 @@ textarea {
 
 .container {
   width: 90%;
-  max-width: 1200px;
+  max-width: 1280px;
   margin: auto;
 }

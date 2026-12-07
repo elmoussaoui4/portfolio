@@ -22,62 +22,62 @@ import "./Skills.css";
 const skills = [
   {
     name: "HTML5",
-    icon: <FaHtml5 color="#E44D26" size={55} />,
+    icon: <FaHtml5 color="#E44D26" size={40} />,
     level: 95,
   },
   {
     name: "CSS3",
-    icon: <FaCss3Alt color="#1572B6" size={55} />,
+    icon: <FaCss3Alt color="#1572B6" size={40} />,
     level: 70,
   },
   {
     name: "JavaScript",
-    icon: <FaJs color="#F7DF1E" size={55} />,
+    icon: <FaJs color="#F7DF1E" size={40} />,
     level: 50,
   },
   {
     name: "Java",
-    icon: <FaJava color="#ED8B00" size={55} />,
+    icon: <FaJava color="#ED8B00" size={40} />,
     level: 40,
   },
   {
     name: "React",
-    icon: <FaReact color="#61DAFB" size={55} />,
+    icon: <FaReact color="#61DAFB" size={40} />,
     level: 75,
   },
   {
     name: "Laravel",
-    icon: <FaLaravel color="#FF2D20" size={55} />,
+    icon: <FaLaravel color="#FF2D20" size={40} />,
     level: 80,
   },
   {
     name: "Tailwind CSS",
-    icon: <SiTailwindcss color="#38BDF8" size={55} />,
+    icon: <SiTailwindcss color="#38BDF8" size={40} />,
     level: 70,
   },
   {
     name: "PostgreSQL",
-    icon: <SiPostgresql color="#336791" size={55} />,
+    icon: <SiPostgresql color="#336791" size={40} />,
     level: 80,
   },
   {
     name: "MySQL",
-    icon: <SiMysql color="#00758F" size={55} />,
+    icon: <SiMysql color="#00758F" size={40} />,
     level: 85,
   },
   {
     name: "MongoDB",
-    icon: <SiMongodb color="#47A248" size={55} />,
+    icon: <SiMongodb color="#47A248" size={40} />,
     level: 80,
   },
   {
     name: "Git",
-    icon: <FaGitAlt color="#F05032" size={55} />,
+    icon: <FaGitAlt color="#F05032" size={40} />,
     level: 90,
   },
   {
     name: "Docker",
-    icon: <FaDocker color="#2496ED" size={55} />,
+    icon: <FaDocker color="#2496ED" size={40} />,
     level: 65,
   },
 ];
@@ -86,37 +86,39 @@ const Skills = () => {
   return (
     <section id="skills" className="skills">
       <div className="skills-container">
-
         <motion.div
           className="skills-title"
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 32 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: .7 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
         >
-          <p>Mes compétences</p>
+          <div className="section-eyebrow">
+            <span className="section-index">02</span>
+            <p>Mes compétences</p>
+          </div>
           <h2>Technologies que j'utilise</h2>
-          <div className="line"></div>
+          <div className="line" />
         </motion.div>
 
         <div className="skills-grid">
-
           {skills.map((skill, index) => (
             <motion.div
               key={index}
               className="skill-card"
-              whileHover={{ scale: 1.05, y: -10 }}
-              initial={{ opacity: 0, y: 40 }}
+              whileHover={{ y: -6 }}
+              initial={{ opacity: 0, y: 28 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{
-                duration: .4,
-                delay: index * .05,
+                duration: 0.45,
+                delay: index * 0.04,
+                ease: [0.22, 1, 0.36, 1],
               }}
             >
-
-              <div className="skill-icon">
-                {skill.icon}
+              <div className="skill-card-header">
+                <div className="skill-icon">{skill.icon}</div>
+                <p className="percentage">{skill.level}%</p>
               </div>
 
               <h3>{skill.name}</h3>
@@ -127,19 +129,12 @@ const Skills = () => {
                   initial={{ width: 0 }}
                   whileInView={{ width: `${skill.level}%` }}
                   viewport={{ once: true }}
-                  transition={{ duration: 1 }}
+                  transition={{ duration: 0.9, delay: 0.1 + index * 0.03, ease: [0.22, 1, 0.36, 1] }}
                 />
               </div>
-
-              <p className="percentage">
-                {skill.level}%
-              </p>
-
             </motion.div>
           ))}
-
         </div>
-
       </div>
     </section>
   );
